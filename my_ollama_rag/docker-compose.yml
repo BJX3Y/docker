@@ -18,7 +18,7 @@ services:
     ports:
       - "11434:11434"
     volumes:
-      - ./ollama/data:/root/.ollama
+      - ollama_data:/root/.ollama
     networks:
       - ollama-rag-network
 
@@ -30,7 +30,7 @@ services:
     ports:
       - "3001:3001"
     volumes:
-      - ./anythingllm/storage:/app/server/storage
+      - anythingllm_data:/app/server/storage
     environment:
       # 关键：容器内部直接访问 ollama，走 docker 内网
       OPENAI_BASE_URL: http://ollama:11434/v1
